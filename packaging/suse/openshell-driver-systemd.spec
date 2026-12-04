@@ -9,12 +9,12 @@
 # openshell-supervisor and openshell-sandbox of the same release, from
 # their own packages (tools/openshell-version keeps this line, Cargo.toml,
 # _service and the tests in step).
-%define openshell_version 0.1.10
+%define openshell_version 0.1.11
 %define selinuxtype targeted
 %define modulename openshell_systemd
 
 Name:           openshell-driver-systemd
-Version:        0.3.1
+Version:        0.3.2
 Release:        0
 Summary:        OpenShell compute driver that runs sandboxes as systemd units
 License:        Apache-2.0
@@ -26,7 +26,7 @@ Source1:        openshell-%{openshell_version}.tar.gz
 # the vendor directory. OpenShell's source is for its crates the driver
 # uses, which are built from that tree.
 Source2:        vendor.tar.zst
-BuildRequires:  cargo >= 1.94
+BuildRequires:  cargo >= 1.95
 # The C compiler and linker: aws-lc-sys (OpenShell's crypto, through
 # aws-lc-rs) builds AWS-LC with cc, from bindings it ships for x86_64 and
 # aarch64, so neither CMake nor clang is needed.
