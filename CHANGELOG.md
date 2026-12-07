@@ -9,6 +9,35 @@ added by the pull request that makes the change. `tools/changelog show`
 prints them as the next release's section; a release writes them here.
 Released sections stay as they are.
 
+## v0.3.2 — 2026-12-04
+
+The driver on OpenShell 0.1.11. The driver's code and its protocol with
+the gateway are as in 0.3.1; building it needs Rust 1.95.
+
+To update: the repository that holds the driver has to hold
+`openshell-supervisor` and `openshell-sandbox` of OpenShell 0.1.11, and
+the gateway has to be 0.1.11 too. Install the packages; on a
+transactional system in a new snapshot (`transactional-update pkg
+install …`), then reboot into it. Then restart the helper (`systemctl
+restart openshell-systemd-helper.service`), the gateway and the driver
+as the gateway's user (`systemctl --user restart
+openshell-gateway.service openshell-driver-systemd.service`). A sandbox
+that runs keeps the programs it started with until it is restarted.
+OpenShell 0.1.11's clients verify a sandbox's SSH host key, and refuse
+a sandbox that has none published until it is stopped and started
+again.
+
+### Changed
+
+- Built against OpenShell 0.1.11, where it was 0.1.10: the driver's
+  crates come from that release, the package requires its
+  `openshell-supervisor` and `openshell-sandbox`, and the tests run its
+  gateway. Run it with an OpenShell gateway of 0.1.11. The driver's
+  protocol with the gateway is unchanged; it stays an external driver
+  on `socket_path`, so the gateway's new `driver_dir` does not apply.
+- Building the driver needs Rust 1.95, where it was 1.94, as OpenShell
+  0.1.11 does.
+
 ## v0.3.1 — 2026-11-25
 
 The driver on OpenShell 0.1.10, with smaller build requirements and an
